@@ -31,7 +31,9 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: |
-          npm install
+          npm init -y
+       npm i @capacitor/core@6 @capacitor/android@6 @capacitor/cli@
+       echo '{"appId":"com.flatearth.map","appName":"FlatMap","webDir":"www"}' > capacitor.config.json
           mkdir www && cp index.html *.js *.css *.png manifest.webmanifest www/
           npx cap add android
           sed -i 's#<application#<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/><uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/><application#' android/app/src/main/AndroidManifest.xml
